@@ -1,0 +1,106 @@
+/* login / sign up modal */
+.overlay { position: fixed; inset: 0; background: rgba(20, 35, 43, 0.6); display: grid; place-items: center; padding: 1rem; z-index: 20; }
+.modal { background: #fff; border-radius: 20px; width: 100%; max-width: 440px; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); display: flex; flex-direction: column; overflow: hidden; }
+.modal-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 1.75rem 0.9rem; border-bottom: 1px solid var(--tint); }
+.modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 1.1rem 1.75rem 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; }
+.modal h2 { font-size: 1.4rem; margin: 0; }
+.close { border: 0; background: none; font-size: 1.8rem; line-height: 1; color: var(--brand); cursor: pointer; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--tint); border-radius: 12px; padding: 4px; }
+.seg button { border: 0; background: none; padding: 0.6rem; border-radius: 9px; font: 700 0.92rem "Plus Jakarta Sans", sans-serif; color: var(--brand); cursor: pointer; }
+.seg .on { background: var(--brand); color: #fff; }
+.modal form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.95rem; min-width: 0; }
+.done { display: grid; gap: 0.75rem; padding-bottom: 0.5rem; }
+.modal input, .modal select { width: 100%; border: 1.5px solid var(--tint); border-radius: 10px; padding: 0.8rem 1rem; font: 1rem "Plus Jakarta Sans", sans-serif; background: #fff; }
+.modal input:focus, .modal select:focus { border-color: var(--brand-2); }
+.modal input.invalid { border-color: #dc2626; }
+.modal .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-sm { padding: 0.5rem 1rem; font-size: 0.88rem; }
+.muted { color: rgba(20, 35, 43, 0.65); font-size: 0.93rem; }
+.switch { text-align: center; font-size: 0.93rem; padding-bottom: 1.4rem; }
+.switch button { border: 0; background: none; color: var(--brand-2); font: 700 0.93rem "Plus Jakarta Sans", sans-serif; text-decoration: underline; cursor: pointer; }
+
+/* submit button stays visible at the bottom while the form scrolls */
+.form-actions { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 0.6rem; margin-top: 0.25rem; padding: 1rem 0 1rem; background: linear-gradient(to top, #fff 80%, rgba(255, 255, 255, 0)); }
+
+/* form fields */
+.field { display: grid; gap: 0.35rem; min-width: 0; }
+.field label, .field .field-label { font-size: 0.85rem; font-weight: 700; color: var(--brand); }
+.field-error { color: #dc2626; font-size: 0.8rem; font-weight: 500; }
+.ok-note { color: var(--green); font-size: 0.82rem; font-weight: 700; }
+.form-error { background: #fef2f2; color: #b91c1c; border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.88rem; margin: 0; }
+
+.phone-wrap { display: flex; }
+.phone-prefix { display: grid; place-items: center; padding: 0 0.85rem; background: var(--tint); border: 1.5px solid var(--tint); border-right: 0; border-radius: 10px 0 0 10px; font-weight: 700; color: var(--brand); }
+.phone-wrap input { border-radius: 0 10px 10px 0; min-width: 0; }
+
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 4.2rem; }
+.pw-toggle { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--brand-2); font: 700 0.82rem "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+
+.aadhaar-row { display: flex; gap: 0.5rem; }
+.aadhaar-row input { flex: 1; min-width: 0; }
+.aadhaar-row .btn { flex: none; }
+
+/* live camera: photo and video are positioned inside a fixed 4:3 box, so they can never stretch the form */
+.cam { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; justify-items: center; width: 100%; min-width: 0; box-sizing: border-box; overflow: hidden; background: var(--bg); border: 1.5px dashed rgba(15, 76, 92, 0.3); border-radius: 14px; padding: 0.9rem; }
+.cam > img, .cam > video { max-width: 100%; height: auto; }
+.cam-view { position: relative; width: 100%; max-width: 260px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #0b1a20; }
+.cam-view video, .cam-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cam-view video { transform: scaleX(-1); }
+.cam-empty { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255, 255, 255, 0.6); font-size: 0.85rem; }
+.cam-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+
+@media (max-width: 480px) {
+  .overlay { padding: 0.5rem; }
+  .modal { max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); border-radius: 16px; }
+  .modal-head { padding: 1rem 1.1rem 0.75rem; }
+  .modal-body { padding: 0.9rem 1.1rem 0; }
+  .modal h2 { font-size: 1.2rem; }
+  .cam { padding: 0.7rem; }
+}
+/* ===== MODAL FIX: keep this at the very END of the CSS ===== */
+
+/* lock background page scroll while the modal is open */
+body:has(.overlay) { overflow: hidden; }
+
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: 1rem; overflow: hidden; z-index: 20; }
+.overlay .modal,
+.overlay .modal * { box-sizing: border-box; }
+.overlay .modal { display: flex; flex-direction: column; width: 100%; max-width: 440px; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow: hidden; }
+.overlay .modal-head { flex: none; }
+.overlay .modal-body { flex: 1 1 auto; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.overlay .modal form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.95rem; min-width: 0; }
+.overlay .seg { width: 100%; min-width: 0; }
+
+/* fields */
+.overlay .field { display: grid; gap: 0.35rem; min-width: 0; }
+.overlay .field label,
+.overlay .field .field-label { font-size: 0.85rem; font-weight: 700; color: var(--brand); }
+.overlay .field-error { color: #dc2626; font-size: 0.8rem; font-weight: 500; }
+.overlay .ok-note { color: var(--green); font-size: 0.82rem; font-weight: 700; }
+.overlay .form-error { background: #fef2f2; color: #b91c1c; border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.88rem; margin: 0; }
+
+.overlay .phone-wrap { display: flex; min-width: 0; }
+.overlay .phone-prefix { flex: none; display: grid; place-items: center; padding: 0 0.85rem; background: var(--tint); border: 1.5px solid var(--tint); border-right: 0; border-radius: 10px 0 0 10px; font-weight: 700; color: var(--brand); }
+.overlay .phone-wrap input { flex: 1; min-width: 0; border-radius: 0 10px 10px 0; }
+
+.overlay .pw-wrap { position: relative; }
+.overlay .pw-wrap input { padding-right: 4.2rem; }
+.overlay .pw-toggle { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--brand-2); font: 700 0.82rem "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+
+.overlay .aadhaar-row { display: flex; gap: 0.5rem; }
+.overlay .aadhaar-row input { flex: 1; min-width: 0; }
+.overlay .aadhaar-row .btn { flex: none; }
+
+/* live camera: everything stays inside the box */
+.overlay .cam { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; justify-items: center; width: 100%; min-width: 0; overflow: hidden; background: var(--bg); border: 1.5px dashed rgba(15, 76, 92, 0.3); border-radius: 14px; padding: 0.9rem; }
+.overlay .cam video,
+.overlay .cam img { display: block; max-width: 100%; }
+.overlay .cam-view { position: relative; width: 100%; max-width: 260px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #0b1a20; }
+.overlay .cam-view video,
+.overlay .cam-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.overlay .cam-view video { transform: scaleX(-1); }
+.overlay .cam-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+
+/* sticky submit */
+.overlay .form-actions { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 0.6rem; padding: 1rem 0; background: linear-gradient(to top, #fff 80%, rgba(255, 255, 255, 0)); }

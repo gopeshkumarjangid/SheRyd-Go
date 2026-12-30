@@ -1,0 +1,104 @@
+/* ===== layout: sidebar + content ===== */
+.dash { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; background: var(--bg); color: #14232b; }
+.dash-content { min-width: 0; }
+.dash-main { max-width: 1280px; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem; display: grid; gap: 1.5rem; }
+.dash h1 { margin: 0; font-size: 1.75rem; color: #14232b; }
+
+/* ===== sidebar ===== */
+.side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 1.5rem; padding: 1.25rem 0.9rem; background: #fff; border-right: 1px solid var(--tint); z-index: 30; }
+.side-brand { display: flex; align-items: center; gap: 0.6rem; padding: 0.25rem 0.6rem; }
+.side-brand strong { font-size: 1.25rem; color: var(--brand); }
+.dash-role { background: var(--tint); color: var(--brand); border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.75rem; font-weight: 700; }
+
+.side-nav { display: grid; gap: 0.25rem; align-content: start; flex: 1; }
+.side-link { display: flex; align-items: center; gap: 0.8rem; width: 100%; border: 0; background: none; text-align: left; padding: 0.8rem 0.9rem; border-radius: 12px; cursor: pointer; font: 600 0.95rem "Plus Jakarta Sans", sans-serif; color: rgba(20, 35, 43, 0.75); }
+.side-link:hover { background: var(--bg); color: #14232b; }
+.side-link.on { background: var(--brand); color: #fff; }
+
+.side-foot { display: grid; gap: 0.5rem; border-top: 1px solid var(--tint); padding-top: 1rem; }
+.side-user { display: flex; align-items: center; gap: 0.7rem; padding: 0 0.6rem; min-width: 0; }
+.side-user div { min-width: 0; display: grid; }
+.side-user b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.92rem; }
+.side-user small { color: rgba(20, 35, 43, 0.6); }
+.avatar { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--tint); color: var(--brand); font-weight: 800; }
+
+/* top bar (mobile only) */
+.mtop { display: none; align-items: center; gap: 0.7rem; padding: 0.8rem 1rem; background: #fff; border-bottom: 1px solid var(--tint); position: sticky; top: 0; z-index: 20; }
+.mtop strong { color: var(--brand); }
+.menu-btn { display: grid; place-items: center; border: 0; background: var(--bg); border-radius: 10px; width: 40px; height: 40px; cursor: pointer; color: #14232b; }
+.scrim { position: fixed; inset: 0; background: rgba(20, 35, 43, 0.5); z-index: 25; }
+
+@media (max-width: 900px) {
+  .dash { grid-template-columns: minmax(0, 1fr); }
+  .mtop { display: flex; }
+  .side { position: fixed; left: 0; top: 0; width: 270px; transform: translateX(-100%); transition: transform 0.2s ease; }
+  .side.open { transform: translateX(0); }
+  .dash-main { padding-top: 1.25rem; }
+}
+
+/* ===== shared pieces ===== */
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.page-head p { margin: 0.3rem 0 0; color: rgba(20, 35, 43, 0.65); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+.stat { background: #fff; border-radius: 16px; padding: 1.1rem 1.2rem; display: grid; gap: 0.25rem; border: 1px solid var(--tint); }
+.stat b { font-size: 1.7rem; color: #14232b; }
+.stat span { font-size: 0.85rem; color: rgba(20, 35, 43, 0.65); }
+
+.card { background: #fff; border-radius: 18px; padding: 1.4rem; display: grid; gap: 1rem; min-width: 0; border: 1px solid var(--tint); }
+.card h2 { margin: 0; font-size: 1.15rem; color: #14232b; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.list { display: grid; }
+.item { display: grid; gap: 0.25rem; padding: 0.95rem 0; border-bottom: 1px solid var(--tint); min-width: 0; }
+.item:last-child { border-bottom: 0; }
+.item p { margin: 0; overflow-wrap: anywhere; }
+.item small, .empty { color: rgba(20, 35, 43, 0.6); font-size: 0.85rem; }
+.empty { margin: 0; }
+.box { display: grid; gap: 0.25rem; padding: 0.9rem 1rem; background: var(--bg); border-radius: 12px; }
+.box p { margin: 0; }
+
+.kv { display: grid; gap: 0; margin: 0; }
+.kv div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--tint); }
+.kv div:last-child { border-bottom: 0; }
+.kv dt { color: rgba(20, 35, 43, 0.65); }
+.kv dd { margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+
+.badge { display: inline-block; border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.75rem; font-weight: 700; background: var(--tint); color: var(--brand); }
+.badge.requested { background: #fef3c7; color: #92400e; }
+.badge.accepted { background: #dbeafe; color: #1e40af; }
+.badge.started { background: #ede9fe; color: #5b21b6; }
+.badge.completed { background: #dcfce7; color: #166534; }
+.badge.cancelled { background: #fee2e2; color: #991b1b; }
+
+.toggle { border: 0; border-radius: 999px; padding: 0.7rem 1.4rem; font: 700 0.95rem "Plus Jakarta Sans", sans-serif; cursor: pointer; color: #fff; background: #94a3b8; }
+.toggle.on { background: #16a34a; }
+.toggle:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* profile photos */
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.photo { margin: 0; display: grid; gap: 0.4rem; }
+.photo img, .photo-empty { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--tint); }
+.photo img { object-fit: cover; }
+.photo-empty { display: grid; place-items: center; color: rgba(20, 35, 43, 0.6); font-size: 0.85rem; }
+.photo figcaption { font-size: 0.85rem; color: rgba(20, 35, 43, 0.65); }
+.price-note { margin: 0; color: rgba(20, 35, 43, 0.65); font-size: 0.85rem; }
+
+/* trip start PIN */
+.pin-box { display: grid; gap: 0.6rem; justify-items: start; padding: 1rem; border-radius: 14px; background: var(--bg); border: 2px dashed #14232b; }
+.pin-box small { color: rgba(20, 35, 43, 0.7); }
+.pin-digits { display: flex; gap: 0.5rem; }
+.pin-digits span { display: grid; place-items: center; width: 52px; height: 60px; border-radius: 12px; background: #14232b; color: #fff; font-size: 1.8rem; font-weight: 800; }
+
+.pin-form { display: grid; gap: 0.6rem; justify-items: start; }
+.pin-form small { color: rgba(20, 35, 43, 0.7); }
+.pin-input { width: 160px; box-sizing: border-box; border: 2px solid var(--tint); border-radius: 12px; padding: 0.8rem 1rem; text-align: center; letter-spacing: 0.5em; font: 800 1.5rem "Plus Jakarta Sans", sans-serif; }
+.pin-input:focus { outline: none; border-color: #14232b; }
+.dash .photos { display: flex; flex-wrap: wrap; gap: 16px; }
+.dash .photo { margin: 0; width: 200px; max-width: 100%; }
+.dash .photo img,
+.dash .photo .photo-empty {
+  width: 100%; height: 200px;
+  object-fit: cover; border-radius: 14px;
+  display: grid; place-items: center;
+}
+.dash .photo figcaption { margin-top: 6px; font-size: 0.85rem; color: rgba(20, 35, 43, 0.7); }
